@@ -382,17 +382,15 @@ class _BarcodeScannerScreenState
               //
               // Deteksi barcode tetap berjalan melalui onDetect.
               Positioned.fill(
-                child: IgnorePointer(
-                  ignoring: true,
-                  child: MobileScanner(
-                    controller: _scannerController,
-                    onDetect: _onDetect,
-                    errorBuilder: (context, error) {
-                      return _buildCameraFallback(error);
-                    },
-                  ),
+               child: MobileScanner(
+                 controller: _scannerController,
+                 onDetect: _onDetect,
+                  errorBuilder: (context, error) {
+                   return _buildCameraFallback(error);
+                  },
+                 ),
                 ),
-              ),
+              
 
               // 2. OVERLAY SCANNER
               // Hanya dekorasi, tidak menerima sentuhan.
